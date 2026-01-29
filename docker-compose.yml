@@ -31,7 +31,9 @@ services:
 
   tictactoe:
     image: postgres
+    container_name: tictactoe-db
     environment:
+      POSTGRES_DB: tictactoe
       POSTGRES_PASSWORD: mysecretpassword
       POSTGRES_USER: tic-tac-toe
     ports:
