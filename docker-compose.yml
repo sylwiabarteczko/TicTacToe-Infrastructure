@@ -36,6 +36,16 @@ services:
     ports:
       - "5434:5432"
 
+  reporting-db:
+    image: postgres
+    container_name: reporting-db
+    environment:
+      POSTGRES_DB: reporting
+      POSTGRES_PASSWORD: reporting_secret
+      POSTGRES_USER: reporting
+    ports:
+      - "5435:5432"
+
   statsstore:
     build:
       context: ../TicTacToeReportingService
@@ -45,5 +55,9 @@ services:
       - "8081:8081"
     depends_on:
       - kafka
+      - reporting-db
     environment:
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      SPRING_DATASOURCE_URL: jdbc:postgresql://reporting-db:5432/reporting
+      SPRING_DATASOURCE_USERNAME: reporting
+      SPRING_DATASOURCE_PASSWORD: reporting_secret
